@@ -1,85 +1,47 @@
-Secure Authentication System
+# Cyber – Secure Authentication System
 
-Cyber is a professional-grade secure authentication system built using ASP.NET Core MVC, designed to protect user data and defend against common web-based attacks. This project demonstrates modern security practices, including password hashing, brute-force prevention, SQL injection defense, and secure session management.
+**Cyber** is a professional-grade secure authentication system built using **ASP.NET Core MVC**, designed to protect user data and defend against common web-based attacks. This project demonstrates modern security practices, including password hashing, brute-force prevention, SQL injection defense, and secure session management.  
 
-Features
+---
 
-Advanced Password Security
-Uses BCrypt.Net to hash and salt passwords, ensuring credentials remain secure even if the database is compromised.
+## Features
 
-Brute-Force Protection
-Accounts are automatically locked for 10 minutes after 5 failed login attempts to prevent automated password guessing.
+- **Advanced Password Security**  
+  Uses **BCrypt.Net** to hash and salt passwords, ensuring credentials remain secure even if the database is compromised.
 
-SQL Injection Defense
-Utilizes parameterized queries via ADO.NET to prevent malicious database manipulation.
+- **Brute-Force Protection**  
+  Accounts are automatically locked for **10 minutes** after **5 failed login attempts** to prevent automated password guessing.
 
-Audit Logging & Monitoring
-Records every login attempt with username, timestamp, and IP address in a login_logs table for full auditing.
+- **SQL Injection Defense**  
+  Utilizes **parameterized queries** via ADO.NET to prevent malicious database manipulation.
 
-Secure Session Management
-Implements server-side sessions with HttpOnly and IsEssential cookie flags to prevent XSS attacks and session hijacking.
+- **Audit Logging & Monitoring**  
+  Records every login attempt with username, timestamp, and IP address in a **login_logs** table for full auditing.
 
-Tech Stack
+- **Secure Session Management**  
+  Implements server-side sessions with **HttpOnly** and **IsEssential** cookie flags to prevent XSS attacks and session hijacking.
 
-Backend: C# (.NET 8/9)
+---
 
-Frontend: ASP.NET Core MVC (Razor Pages), Bootstrap 5, CSS3 animations
+## Tech Stack
 
-Database: Microsoft SQL Server (SQLEXPRESS) with ADO.NET
+- **Backend:** C# (.NET 8/9)  
+- **Frontend:** ASP.NET Core MVC (Razor Pages), Bootstrap 5, CSS3 animations  
+- **Database:** Microsoft SQL Server (SQLEXPRESS) with ADO.NET  
+- **Security Library:** BCrypt.Net-Next  
 
-Security Library: BCrypt.Net-Next
+---
 
-Pages
+## Pages
 
-Login Page – Secure login form with account lockout mechanism.
+1. **Login Page** – Secure login form with account lockout mechanism.  
+2. **Registration Page** – New user signup with password hashing and validation.  
+3. **Dashboard** – User overview with recent login logs and security status.  
+4. **Logout** – Secure session termination with confirmation modal.  
 
-Registration Page – New user signup with password hashing and validation.
+---
 
-Dashboard – User overview with recent login logs and security status.
-
-Logout – Secure session termination with confirmation modal.
-
-Installation
-
-Clone the repository:
-
-git clone https://github.com/yourusername/Cyber.git
-
-Open the project in Visual Studio 2022 or later.
-
-Update the appsettings.json connection string to your SQL Server instance:
-
-"ConnectionStrings": {
-  "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=CyberDB;Trusted_Connection=True;"
-}
-
-Run database migrations (if using EF Core) or execute SQL scripts to create tables.
-
-Build and run the project:
-
-dotnet run
-
-Open in a browser at https://localhost:5001
-
-Usage
-
-Register a new user on the Registration Page.
-
-Log in with valid credentials.
-
-Failed login attempts trigger automatic account lockout.
-
-View login history and security status in the Dashboard.
-
-Contributing
-
-Contributions are welcome! Please fork the repo and submit a pull request for improvements or additional security features.
-
-License
-
-This project is open-source and available under the MIT License.
-
-Screenshots
+## Screen Shots
 <img width="492" height="525" alt="image" src="https://github.com/user-attachments/assets/dd47b641-8ecb-4998-8174-4b8e3d80b251" />
 <img width="652" height="670" alt="image" src="https://github.com/user-attachments/assets/9af98ecb-b682-4e1e-8caa-b10400d10c50" />
 <img width="1587" height="738" alt="image" src="https://github.com/user-attachments/assets/0ca1df18-6756-44e6-b6e4-d6274d3bca1b" />
