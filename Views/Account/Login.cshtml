@@ -1,0 +1,65 @@
+﻿@using Cyber.Models
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height:70vh;">
+    <div class="row w-100 justify-content-center">
+        <div class="col-sm-10 col-md-6 col-lg-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                        <h2 class="mb-0">Sign in</h2>
+                        <p class="text-muted small">Secure access to your Cyber dashboard</p>
+                    </div>
+
+                    <form asp-action="Login" method="post" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fa fa-user"></i></span>
+                                <input type="text" name="username" class="form-control border-start-0" placeholder="Enter username" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fa fa-lock"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0" placeholder="Enter password" required />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <a href="#" class="small text-muted">Forgot password?</a>
+                            <button type="submit" class="btn btn-primary btn-sm px-4">Login</button>
+                        </div>
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger py-2">@ViewBag.Error</div>
+                        }
+                    </form>
+
+                    <div class="mt-3 text-center">
+                        <span class="inline-link small">
+                            <span class="text-muted">Don't have an account?</span>
+                            <a asp-action="Register" class="link-accent ms-1 small">Create account</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // subtle focus animation for inputs
+        document.querySelectorAll('.form-control').forEach(function (el) {
+            el.addEventListener('focus', function () { el.classList.add('focused'); });
+            el.addEventListener('blur', function () { el.classList.remove('focused'); });
+        });
+    </script>
+}

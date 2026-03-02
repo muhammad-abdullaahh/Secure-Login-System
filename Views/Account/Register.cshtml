@@ -1,0 +1,113 @@
+﻿@using Cyber.Models
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="row w-100 justify-content-center">
+        <div class="col-sm-10 col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                        <h3>Create Account</h3>
+                        <p class="text-muted small">Join Cyber — secure and private access</p>
+                    </div>
+
+                    <form asp-action="Register" method="post" id="registerForm" novalidate>
+                        <div class="row g-2">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control" placeholder="Username" required />
+                                <div class="invalid-feedback">Please enter a username.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="name@example.com" required />
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Create a password" required />
+                            <div class="progress mt-2" style="height:6px;">
+                                <div id="pwdStrength" class="progress-bar" role="progressbar" style="width:0%"></div>
+                            </div>
+                            <div class="invalid-feedback">Please provide a password (min 8 chars).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" name="confirmPassword" id="confirmPassword" class="form-control" placeholder="Confirm password" required />
+                            <div class="invalid-feedback" id="confirmFeedback">Passwords do not match.</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Sign Up</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-3 text-center">
+                        <span class="inline-link small">
+                            <span class="text-muted">Already have an account?</span>
+                            <a asp-action="Login" class="link-accent ms-1 small">Sign in</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Client-side validation and password strength
+        (function () {
+            var form = document.getElementById('registerForm');
+            var pwd = document.getElementById('password');
+            var confirm = document.getElementById('confirmPassword');
+            var strength = document.getElementById('pwdStrength');
+
+            function scorePassword(pass) {
+                var score = 0;
+                if (!pass) return 0;
+                // length
+                score += Math.min(10, pass.length) * 2;
+                // variety
+                if (/[a-z]/.test(pass)) score += 10;
+                if (/[A-Z]/.test(pass)) score += 10;
+                if (/[0-9]/.test(pass)) score += 10;
+                if (/[^A-Za-z0-9]/.test(pass)) score += 20;
+                return Math.min(100, score);
+            }
+
+            function updateStrength() {
+                var s = scorePassword(pwd.value);
+                strength.style.width = s + '%';
+                strength.className = 'progress-bar ' + (s < 40 ? 'bg-danger' : s < 75 ? 'bg-warning' : 'bg-success');
+            }
+
+            pwd.addEventListener('input', updateStrength);
+
+            form.addEventListener('submit', function (e) {
+                // basic checks
+                if (pwd.value.length < 8) {
+                    pwd.classList.add('is-invalid');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+                if (pwd.value !== confirm.value) {
+                    confirm.classList.add('is-invalid');
+                    document.getElementById('confirmFeedback').style.display = 'block';
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+                // no client-side errors
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,104 @@
+﻿@using Microsoft.AspNetCore.Http
+@using Cyber.Models
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var username = Context.Session.GetString("UserSession") ?? "User";
+    // Placeholder: in real app bind a model with Logs, SecurityStatus, etc.
+    var logs = new List<dynamic> {
+        new { Time = DateTime.Now.AddMinutes(-5), Ip = "127.0.0.1", Status = "Success" },
+        new { Time = DateTime.Now.AddDays(-1), Ip = "192.168.1.12", Status = "Failed" }
+    };
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">Welcome, <span class="text-accent">@username</span></h2>
+            <small class="text-muted">Overview of your account</small>
+        </div>
+        <div>
+            <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0">
+                <div class="card-body">
+                    <h5 class="card-title">Account Security</h5>
+                    <p class="text-muted small">Password strength and lockout status</p>
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <strong>Last login</strong>
+                                <div class="text-muted small">@logs.First().Time.ToString("g")</div>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress" style="height:8px;background:rgba(255,255,255,0.06);">
+                                <div class="progress-bar bg-success" style="width:75%"></div>
+                            </div>
+                            <small class="text-muted">Password strength</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 col-md-6">
+            <div class="card h-100 border-0">
+                <div class="card-body">
+                    <h5 class="card-title">Recent Login Attempts</h5>
+                    <p class="text-muted small">Latest authentication events</p>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-dark table-borderless align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Time</th>
+                                    <th>IP Address</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var log in logs)
+                                {
+                                    <tr>
+                                        <td class="text-muted small">@log.Time.ToString("g")</td>
+                                        <td>@log.Ip</td>
+                                        <td>
+                                            <span class="badge @(log.Status == "Success" ? "bg-success" : "bg-danger")">@log.Status</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">Confirm Logout</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to sign out of your session?
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">Sign Out</a>
+            </div>
+        </div>
+    </div>
+</div>

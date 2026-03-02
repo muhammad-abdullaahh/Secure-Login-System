@@ -1,0 +1,90 @@
+/* Modern dark theme for Cyber Secure */
+:root{
+    --bg-1: #05060a;
+    --bg-2: #081019;
+    --card: #0b1620;
+    --accent: #00ffd1; /* stronger neon accent */
+    --muted: #bfcbd6;   /* lighter muted for contrast */
+    --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:#e8f0f3;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    font-size:16px;
+    line-height:1.45;
+}
+
+.navbar{
+    background:transparent !important;
+    border-bottom:1px solid rgba(0,255,200,0.06);
+}
+.navbar-brand{color:var(--accent) !important;font-weight:700;letter-spacing:1px;display:inline-flex;align-items:center;gap:0.6rem}
+.navbar .nav-link{color:var(--muted) !important;margin-left:0.75rem}
+.navbar .nav-link:hover{color:var(--accent) !important}
+
+.logo { display:inline-flex; align-items:center; justify-content:center; font-size:18px; width:40px; height:40px }
+
+.container{margin-top:28px}
+main{background:var(--glass);padding:26px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,0.55)}
+
+.card{background:var(--card);border:none;color:inherit;border-radius:12px}
+.card .card-body{padding:1.25rem;color:var(--muted)}
+
+.card h5, .card h3, .card h2, .card .card-title { color: #e6f8f4 }
+
+/* Forms */
+.form-control{background:#071526;border:1px solid rgba(0,255,200,0.12);color:#eaf6f4}
+.form-control::placeholder { color: rgba(234,246,244,0.55) }
+.form-control:focus{box-shadow:0 0 0 0.2rem rgba(0,255,200,0.08);border-color:var(--accent)}
+.btn-primary{background:var(--accent);border:none;color:#051017;font-weight:700}
+.btn-primary:hover{background:#00d8b0}
+
+/* Focused input glow used by script */
+.form-control.focused, .form-control:focus {
+    box-shadow: 0 4px 18px rgba(0,255,200,0.08), 0 0 8px rgba(0,255,200,0.06) !important;
+    border-color: var(--accent) !important;
+}
+
+/* accent text and link helper */
+.text-accent { color: var(--accent) !important; font-weight:700 }
+.link-accent { color: var(--accent) !important; font-weight:700; text-decoration:none }
+.link-accent:hover { text-decoration:underline }
+
+/* input-group icon styling */
+.input-group-text { background:transparent; border:0; color:var(--muted); min-width:44px; display:flex; align-items:center; justify-content:center }
+.input-group .form-control { border-left:0 }
+
+.btn-outline-light { border-color: rgba(255,255,255,0.08); color: #e6eef1 }
+
+/* Muted text adjustments used across views */
+.text-muted { color: rgba(191,203,214,0.9) !important }
+
+/* Table readability */
+.table td, .table th { vertical-align: middle }
+.table.table-dark { color: #e8f0f3 }
+
+footer{background:transparent;color:var(--muted);border-top:1px solid rgba(0,255,200,0.04);padding:18px;margin-top:28px}
+
+/* small helpers */
+.brand-wrap{display:flex;align-items:center;gap:.6rem}
+.brand-wrap .logo{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#00d6a8);color:#02161a;font-weight:800}
+
+@media (max-width:575px){
+    main{padding:18px}
+    .navbar .nav-link{padding:.35rem .5rem}
+}
+
+/* subtle glow */
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 6px rgba(0,255,200,0.6)}to{text-shadow:0 0 18px rgba(0,255,200,0.85)}}
+
+/* Inline link helpers */
+.inline-link{white-space:nowrap;display:inline-flex;align-items:center;gap:0.5rem}
+.link-accent{color:var(--accent);font-weight:600}
+
